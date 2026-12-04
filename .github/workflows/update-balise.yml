@@ -54,9 +54,10 @@ jobs:
           test -s models/model.onnx
           test -s models/model.onnx.json
           python -m piper --help
+          python -c "import gtts; print('gTTS OK', gtts.__version__)"
           ffmpeg -version
 
-       - name: Générer le bulletin
+      - name: Générer le bulletin
         env:
           PYTHONUNBUFFERED: "1"
           PIPER_MODEL: ${{ github.workspace }}/models/model.onnx
