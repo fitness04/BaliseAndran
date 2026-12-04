@@ -5,9 +5,11 @@ import math
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 from datetime import datetime, timezone
 import requests
+from gtts import gTTS
 
 PIOUPIOU_ID = 2031
 MAX_AGE_MINUTES = 30
@@ -21,7 +23,14 @@ FFMPEG = os.environ.get("FFMPEG", r"C:\ffmpeg\bin\ffmpeg.exe" if os.name == "nt"
 PIPER_CMD = [os.environ.get("PIPER", r"C:\Piper\piper.exe")] if os.name == "nt" else [sys.executable, "-m", "piper"]
 LOGFILE = ROOT / "balise_andran.log"
 ABSENT = "Balise de l'Andran, mesure non disponible."
+TTS_ENGINE = os.environ.get("TTS_ENGINE", "gtts").lower()
+
 DIRECTIONS = ["nord", "nord nord èst", "nord èst", "èst nord èst", "èst", "èst sud èst", "sud èst", "sud sud èst", "sud", "sud sud ouest", "sud ouest", "ouest sud ouest", "ouest", "ouest nord ouest", "nord ouest", "nord nord ouest"]
+
+DIRECTIONS_GTTS = ["nord", "nord-nord-est", "nord-est", "este-nord-est",
+                   "este", "este-sud-est", "sud-est", "sud-sud-est",
+                   "sud", "sud-sud-ouest", "sud-ouest", "ouest-sud-ouest",
+                   "ouest", "ouest-nord-ouest", "nord-ouest", "nord-nord-ouest"]
 
 def log(message):
     if LOGFILE.exists() and LOGFILE.stat().st_size >= 100 * 1024:
@@ -32,7 +41,7 @@ def log(message):
     with LOGFILE.open("a", encoding="utf-8") as f:
         f.write(line + "\n")
 
-def audio(phrase, destination):
+def audio_piper(phrase, destination):
     wav = ROOT / "BaliseAndran_v4.wav"
     tmp = ROOT / "BaliseAndran_v4_tmp.wav"
     try:
@@ -44,6 +53,48 @@ def audio(phrase, destination):
     finally:
         wav.unlink(missing_ok=True)
         tmp.unlink(missing_ok=True)
+
+def audio_gtts(phrase, destination):
+    raw = ROOT / "BaliseAndran_v4_gtts.mp3"
+    tmp = ROOT / "BaliseAndran_v4_tmp.wav"
+    try:
+        derniere = None
+        for essai in range(1, 4):
+            try:
+                gTTS(text=phrase, lang="fr").save(str(raw))
+                derniere = None
+                break
+            except Exception as exc:
+                derniere = exc
+                log(f"gTTS essai {essai} echoue : {exc}")
+                time.sleep(3 * essai)
+        if derniere is not None:
+            raise derniere
+        subprocess.run([FFMPEG, "-y", "-i", str(raw), "-af", f"adelay={SILENCE_DEBUT_MS}:all=1", str(tmp)], check=True, timeout=60)
+        subprocess.run([FFMPEG, "-y", "-i", str(tmp), "-ac", "1", "-ar", "22050", "-codec:a", "libmp3lame", "-b:a", "48k", str(destination)], check=True, timeout=60)
+        if not destination.exists() or destination.stat().st_size < 512:
+            raise RuntimeError("MP3 absent ou trop petit")
+    finally:
+        raw.unlink(missing_ok=True)
+        tmp.unlink(missing_ok=True)
+
+def audio(phrase, destination):
+    if TTS_ENGINE == "gtts":
+        try:
+            audio_gtts(phrase, destination)
+            log("Voix : Google gTTS")
+            return
+        except Exception as exc:
+            log(f"gTTS indisponible ({exc}), repli sur Piper")
+            phrase = phrase_piper(phrase)
+    audio_piper(phrase, destination)
+    log("Voix : Piper")
+
+def phrase_piper(phrase):
+    for gtts_dir, piper_dir in sorted(zip(DIRECTIONS_GTTS, DIRECTIONS), key=lambda p: -len(p[0])):
+        if f", {gtts_dir}," in phrase:
+            return phrase.replace(f", {gtts_dir},", f", {piper_dir},", 1)
+    return phrase
 
 def atomic_text(path, value):
     tmp = path.with_name(path.name + ".tmp")
@@ -60,6 +111,7 @@ def main():
         return
     log("===== DEMARRAGE V4 =====")
     log(f"Dossier de travail : {ROOT}")
+    log(f"Moteur vocal demande : {TTS_ENGINE}")
     now = datetime.now(timezone.utc)
     measured = 0
     valid = False
@@ -86,7 +138,8 @@ def main():
         log(f"Age mesure = {age/60:.1f} minutes")
         log(f"Direction={heading:.0f} deg Vent={wind:.0f} km/h Rafale={gust:.0f} km/h")
         if valid:
-            direction = DIRECTIONS[int(heading / 22.5 + 0.5) % 16]
+            liste = DIRECTIONS_GTTS if TTS_ENGINE == "gtts" else DIRECTIONS
+            direction = liste[int(heading / 22.5 + 0.5) % 16]
             phrase = f"Balise de l'Andran, {direction}, {round(wind)} kilomètre heure, {round(gust)} maximum."
     except Exception as exc:
         valid = False
