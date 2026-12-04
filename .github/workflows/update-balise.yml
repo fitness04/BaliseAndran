@@ -43,7 +43,7 @@ jobs:
       - name: Installer Python et FFmpeg
         run: |
           python -m pip install --upgrade pip
-          python -m pip install requests piper-tts
+          python -m pip install requests piper-tts gTTS
           sudo apt-get update
           sudo apt-get install -y ffmpeg
 
@@ -56,11 +56,12 @@ jobs:
           python -m piper --help
           ffmpeg -version
 
-      - name: Générer le bulletin
+       - name: Générer le bulletin
         env:
           PYTHONUNBUFFERED: "1"
           PIPER_MODEL: ${{ github.workspace }}/models/model.onnx
           FFMPEG: ffmpeg
+          TTS_ENGINE: gtts
         run: python scripts/balise_andran.py
 
       - name: Vérifier le résultat
