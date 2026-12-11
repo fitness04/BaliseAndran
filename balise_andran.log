@@ -1163,3 +1163,20 @@
 [2026-12-11 11:01:50 UTC] MP3 genere avec succes (43799 octets)
 [2026-12-11 11:01:50 UTC] SHA256 : 18e6c75d61c3e38390a4d85e2fd4c067e9def788734ef8404dd33c1410a3aa5a
 [2026-12-11 11:01:50 UTC] ===== FIN NORMALE =====
+[2026-12-11 11:16:29 UTC] ===== DEMARRAGE V4 =====
+[2026-12-11 11:16:29 UTC] Dossier de travail : /home/runner/work/BaliseAndran/BaliseAndran
+[2026-12-11 11:16:29 UTC] Moteur vocal demande : gtts
+[2026-12-11 11:16:29 UTC] Lecture balise WindBird 2031
+[2026-12-11 11:16:29 UTC] Heure mesure : 11/12/2026 11:12:08 UTC
+[2026-12-11 11:16:29 UTC] Age mesure = 4.4 minutes
+[2026-12-11 11:16:29 UTC] Direction=338 deg Vent=6 km/h Rafale=15 km/h
+[2026-12-11 11:16:29 UTC] Etat mesure : VALIDE
+[2026-12-11 11:16:29 UTC] Phrase : Balise de l'Andran, nord-nord-ouest, 6 kilomètre heure, 15 maximum.
+[2026-12-11 11:16:30 UTC] gTTS essai 1 echoue : 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+[2026-12-11 11:16:33 UTC] gTTS essai 2 echoue : 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+[2026-12-11 11:16:39 UTC] gTTS essai 3 echoue : 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+[2026-12-11 11:16:48 UTC] gTTS indisponible (429 (Too Many Requests) from TTS API. Probable cause: Unknown), repli sur Piper
+[2026-12-11 11:16:50 UTC] Voix : Piper
+[2026-12-11 11:16:50 UTC] MP3 genere avec succes (44426 octets)
+[2026-12-11 11:16:50 UTC] SHA256 : 2dc9f760161de0362d79ae8715fd71a5c8d6ee97f8eb4a9734b1f4d8af709436
+[2026-12-11 11:16:50 UTC] ===== FIN NORMALE =====
