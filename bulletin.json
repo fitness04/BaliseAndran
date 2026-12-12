@@ -2,9 +2,9 @@
   "schema": 1,
   "station_id": 2031,
   "valid": true,
-  "measurement_epoch": 1797035771,
-  "generated_epoch": 1797036363,
+  "measurement_epoch": 1797036978,
+  "generated_epoch": 1797037299,
   "max_age_seconds": 1800,
-  "mp3_bytes": 42545,
-  "mp3_sha256": "b6eb452807ddda0e1cc944c5a99fe17af7c8363ec39a72d0407ecc3ab2e7d986"
+  "mp3_bytes": 40037,
+  "mp3_sha256": "a0dc4f7b1489117f19dcd92b10691613df702d13c15a5f0ac72679526140429a"
 }
