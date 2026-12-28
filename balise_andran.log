@@ -823,3 +823,16 @@
 [2026-12-28 13:31:49 UTC] MP3 genere avec succes (40978 octets)
 [2026-12-28 13:31:49 UTC] SHA256 : cf053aa33363e977104f4ddb6a5cf5464bc1250db8a5e5ce5ba26a8d14ffbcf3
 [2026-12-28 13:31:49 UTC] ===== FIN NORMALE =====
+[2026-12-28 13:46:30 UTC] ===== DEMARRAGE V4 =====
+[2026-12-28 13:46:30 UTC] Dossier de travail : /home/runner/work/BaliseAndran/BaliseAndran
+[2026-12-28 13:46:30 UTC] Moteur vocal demande : gtts
+[2026-12-28 13:46:30 UTC] Lecture balise WindBird 2031
+[2026-12-28 13:46:30 UTC] Heure mesure : 28/12/2026 13:43:46 UTC
+[2026-12-28 13:46:30 UTC] Age mesure = 2.7 minutes
+[2026-12-28 13:46:30 UTC] Direction=292 deg Vent=3 km/h Rafale=7 km/h
+[2026-12-28 13:46:30 UTC] Etat mesure : VALIDE
+[2026-12-28 13:46:30 UTC] Phrase : Balise de l'Andran, ouest-nord-ouest, 3 kilomètre heure, 7 maximum.
+[2026-12-28 13:46:31 UTC] Voix : Google gTTS
+[2026-12-28 13:46:31 UTC] MP3 genere avec succes (43172 octets)
+[2026-12-28 13:46:31 UTC] SHA256 : 15814cd1130a2ffb1b4a461835fea25d34dbb606dc907e197c2f5d1aaeb98c04
+[2026-12-28 13:46:31 UTC] ===== FIN NORMALE =====
