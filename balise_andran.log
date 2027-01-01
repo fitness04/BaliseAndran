@@ -1403,3 +1403,13 @@
 [2027-01-01 23:01:49 UTC] MP3 genere avec succes (23423 octets)
 [2027-01-01 23:01:49 UTC] SHA256 : ac67736aeded10fce158c3b92604ac8dd425b32b03b70b814ed0158dfc58b534
 [2027-01-01 23:01:49 UTC] ===== FIN NORMALE =====
+[2027-01-01 23:16:12 UTC] ===== DEMARRAGE V4 =====
+[2027-01-01 23:16:12 UTC] Dossier de travail : /home/runner/work/BaliseAndran/BaliseAndran
+[2027-01-01 23:16:12 UTC] Moteur vocal demande : gtts
+[2027-01-01 23:16:12 UTC] Lecture balise WindBird 2031
+[2027-01-01 23:16:13 UTC] Etat mesure : NON DISPONIBLE : 410 Client Error: Gone for url: http://api.pioupiou.fr/v1/live/2031
+[2027-01-01 23:16:13 UTC] Phrase : Balise de l'Andran, mesure non disponible.
+[2027-01-01 23:16:13 UTC] Voix : Google gTTS
+[2027-01-01 23:16:13 UTC] MP3 genere avec succes (23423 octets)
+[2027-01-01 23:16:13 UTC] SHA256 : ac67736aeded10fce158c3b92604ac8dd425b32b03b70b814ed0158dfc58b534
+[2027-01-01 23:16:13 UTC] ===== FIN NORMALE =====
